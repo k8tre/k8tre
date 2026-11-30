@@ -217,6 +217,18 @@ sudo systemctl daemon-reexec
 sudo systemctl status iscsid
 ```
 
+## Set Component Versions
+
+Several of the following scripts refer to recommended application versions.
+For convenience set these as environment variables so you can refer to them later, or easily try a difference version.
+
+```shell {.ci,.env}
+K8TRE_DOMAIN=dev.k8tre.internal
+ARGOCD_VERSION=v3.3.8
+CLI_ARCH=amd64
+CILIUM_VERSION=1.20.2
+```
+
 ## Kubernetes Cluster (K3s)
 At this point, we're ready to install [K3s](https://k3s.io/), a lightweight Kubernetes cluster distribution. You should have a target VM running Ubuntu 24.04 on your local host machine (or maybe remotely) accessible via your chosen command line tool.
 
@@ -272,7 +284,6 @@ K8TRE requires the target k8s cluster supports the Cilium container network inte
 
 ```shell {.ci}
 CILIUM_CLI_VERSION=$(curl -s https://raw.githubusercontent.com/cilium/cilium-cli/main/stable.txt)
-CLI_ARCH=amd64
 if [ "$(uname -m)" = "aarch64" ]; then CLI_ARCH=arm64; fi
 curl -L --fail --remote-name-all https://github.com/cilium/cilium-cli/releases/download/${CILIUM_CLI_VERSION}/cilium-linux-${CLI_ARCH}.tar.gz{,.sha256sum}
 sha256sum --check cilium-linux-${CLI_ARCH}.tar.gz.sha256sum
@@ -286,7 +297,6 @@ Then install cilium into the k3s cluster with Gateway API support and Hubble obs
     `gatewayAPI.hostNetwork.enabled` binds Envoy directly to host ports 80/443, eliminating the need for an external LoadBalancer (MetalLB) in single-node VM and CI environments. `keepCapNetBindService` retains `CAP_NET_BIND_SERVICE` so Envoy can bind to privileged ports 80/443.
 
 ```shell {.ci}
-CILIUM_VERSION=1.20.2
 K3S_POD_CIDR=10.42.0.0/16
 cilium install --version $CILIUM_VERSION \
     --set ipam.operator.clusterPoolIPv4PodCIDRList="$K3S_POD_CIDR" \
@@ -389,7 +399,6 @@ K8TRE follows a declarative approach to deploy all agnostic and application-leve
 **1. Install to Cluster**
 
 ```shell {.ci}
-ARGOCD_VERSION=v3.3.8
 kubectl create namespace argocd
 kubectl apply --force-conflicts --server-side -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/$ARGOCD_VERSION/manifests/install.yaml
 sleep 10
@@ -562,7 +571,6 @@ kubectl apply -f cmp-plugin.yaml
 
 Then patch the ArgoCD repo-server to add the plugin sidecar:
 ```shell {.ci}
-ARGOCD_VERSION=${ARGOCD_VERSION:-v3.3.8}
 cat << EOF > add-cmp-sidecar.yaml
 - op: add
   path: /spec/template/spec/containers/-
