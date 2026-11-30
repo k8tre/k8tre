@@ -2,11 +2,11 @@
 # Extract and run fenced codeblocks from a markdown file
 
 from argparse import ArgumentParser
-from os import getenv
+import os
 import re
 from subprocess import run
 
-CI = getenv("CI") == "true"
+CI = os.getenv("CI") == "true"
 
 parser = ArgumentParser(description="Extract fenced codeblocks from a markdown file")
 parser.add_argument("input", help="Input markdown file")
@@ -86,6 +86,17 @@ for idx, (lang, tags, s, start_line) in selected_blocks:
     print(f"Running Block {idx} (line {start_line}, lang: '{lang}'{tags_str})\n```\n{s}\n```", flush=True)
     if args.run:
         run(["bash", "-o", "errexit", "-o", "xtrace", "-c", s], check=True)
+
+        if "env" in tags:
+            # Treat this as an env file and set variables for all future steps
+            for line in s.strip().splitlines():
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    key, value = line.split("=", 1)
+                    key = key.strip()
+                    value = value.strip()
+                    print(f"Setting environment variable {key}={value}")
+                    os.environ[key] = value
 
     if CI:
         print("::endgroup::")

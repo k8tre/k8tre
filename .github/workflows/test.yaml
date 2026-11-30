@@ -23,9 +23,6 @@ jobs:
 
     env:
       K8TRE_DOMAIN: dev.k8tre.internal
-      ARGOCD_VERSION: v3.3.8
-      CLI_ARCH: amd64
-      CILIUM_VERSION: 1.19.3
 
     steps:
 
