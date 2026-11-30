@@ -9,9 +9,6 @@ Before we can get cracking with K8TRE, we first need a Kubernetes (K8s) cluster 
 ## Prepare VM node 
 There are multiple ways to stand up and access a linux-based VM whether on a local machine or via some remote cloud resource. This guide assumes you have a local machine (Laptop?) without any existing framework for managing and deploying VMs. Although, if you already have an available framework setup (e.g. VirtualBox, VMware, etc) feel free to skip to the next section. 
 
-!!! Update
-    This deployment guide has been updated to new versions of K3s (v1.35.3), Cilium (1.19.3) & ArgoCD (3.3.8) along with additional configuration to handle a larger k8tre cluster deployment footprint using native virtualisation on MacOS.
-
 To spin up a local Ubuntu-based VM follow the instructions below based on your local machine OS:
 
 === "MacOS"
@@ -224,7 +221,7 @@ For convenience set these as environment variables so you can refer to them late
 
 ```shell {.ci,.env}
 K8TRE_DOMAIN=dev.k8tre.internal
-ARGOCD_VERSION=v3.3.8
+ARGOCD_VERSION=v3.6.3
 CLI_ARCH=amd64
 CILIUM_VERSION=1.20.2
 ```
