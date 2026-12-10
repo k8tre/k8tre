@@ -26,7 +26,7 @@ hjson==3.1.0
     # via
     #   mkdocs-macros-plugin
     #   super-collections
-idna==3.20
+idna==3.21
     # via requests
 jinja2==3.1.6
     # via
@@ -109,7 +109,7 @@ requests==2.34.2
     #   mkdocs-material
 super-collections==0.6.2
     # via mkdocs-macros-plugin
-termcolor==3.3.0
+termcolor==3.4.0
     # via mkdocs-macros-plugin
 tzdata==2026.6
     # via python-dateutil
