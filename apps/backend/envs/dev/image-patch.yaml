@@ -7,4 +7,6 @@ spec:
     spec:
       containers:
         - name: backend
-          image: ghcr.io/k8tre/k8tre-backend:v1.3.0
+          # image: ghcr.io/k8tre/k8tre-backend:v1.3.0
+          # Cusotm image built from https://github.com/k8tre/k8tre-backend/pull/12
+          image: docker.io/manics/k8tre-backend:20261210-1425
