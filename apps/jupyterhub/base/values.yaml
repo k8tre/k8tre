@@ -43,6 +43,11 @@ hub:
       subPath: ca-certificates.crt
       readOnly: true
   extraEnv:
+    AUTH_SIG_SECRET:
+      valueFrom:
+        secretKeyRef:
+          name: backend-session-secret
+          key: BACKEND_AUTH_SIG_SECRET
     K8TRE_ENV: "${ENVIRONMENT}"
     K8TRE_EXTERNAL_DOMAIN: "${DOMAIN}"
     K8TRE_BACKEND_URL: "https://portal.${DOMAIN}"

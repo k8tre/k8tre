@@ -58,6 +58,16 @@ spec:
                 secretKeyRef:
                   name: guacamole-json-secret
                   key: GUACAMOLE_JSON_SECRET_KEY
+            - name: AUTH_SIG_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: backend-session-secret
+                  key: BACKEND_AUTH_SIG_SECRET
+            - name: SESSION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: backend-session-secret
+                  key: BACKEND_SESSION_SECRET
             - name: GUACAMOLE_HOST
               value: "https://guacamole.${DOMAIN}"
             - name: K8TRE_BACKEND
